@@ -16,6 +16,21 @@ into a README or dashboard.
 project; the core commands below work and are covered by tests, but expect
 rough edges and please report them.
 
+## Who maintains this, and why it exists
+
+I am the primary maintainer of free-tier-ledger. I built it because
+maintainers without credit cards — students and indie developers outside the
+usual billing regions — lose GPU and CI work when free quotas expire
+silently or idle sessions burn them, and each platform resets on a different
+calendar. The presets here come from real, verified use of all six
+platforms, not from marketing pages. There are no downloads to brag about
+yet; the project exists to lower the barrier for low-resource maintainers to
+keep their own open-source work running. Maintenance (releases, issue
+triage, preset updates as providers change their rules) is documented in
+[docs/maintainer-workflow.md](docs/maintainer-workflow.md): coding agents
+help with first-pass PR review and release-note drafts, and every merge and
+release is approved by the maintainer personally.
+
 ## Features
 
 - **Platform presets** for Kaggle, Colab, Codespaces, Daytona, InstaBox,
