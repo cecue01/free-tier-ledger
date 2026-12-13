@@ -4,6 +4,15 @@ All notable changes to free-tier-ledger are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-14
+
+### Added
+
+- Published to PyPI: `pip install free-tier-ledger` now works. Releases
+  are uploaded from GitHub Actions via PyPI trusted publishing (no API
+  tokens stored in the repository).
+- Package metadata: Python 3.10–3.12 classifiers and a Changelog link.
+
 ## [0.1.0] - 2026-12-14
 
 ### Added

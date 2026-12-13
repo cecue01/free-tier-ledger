@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "free-tier-ledger"
-version = "0.1.0"
+version = "0.1.1"
 description = "A ledger and countdown tool for free-tier cloud quotas: track usage, reset calendars, credit expiry, and session discipline."
 readme = "README.md"
 license = { text = "MIT" }
@@ -18,6 +18,9 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
     "Topic :: Utilities",
 ]
 
@@ -28,6 +31,7 @@ ftl = "free_tier_ledger.cli:main"
 Homepage = "https://github.com/cecue01/free-tier-ledger"
 Repository = "https://github.com/cecue01/free-tier-ledger"
 Issues = "https://github.com/cecue01/free-tier-ledger/issues"
+Changelog = "https://github.com/cecue01/free-tier-ledger/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 where = ["src"]

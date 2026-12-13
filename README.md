@@ -48,13 +48,11 @@ release is approved by the maintainer personally.
 
 ## Install
 
-Once published to PyPI:
-
 ```bash
 pip install free-tier-ledger
 ```
 
-From source (works today):
+From source:
 
 ```bash
 git clone https://github.com/cecue01/free-tier-ledger.git
