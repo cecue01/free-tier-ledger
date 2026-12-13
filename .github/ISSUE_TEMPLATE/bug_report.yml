@@ -1,0 +1,52 @@
+name: Bug report
+description: Report a bug in free-tier-ledger, including wrong quota/reset behavior
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not paste API tokens, account IDs,
+        or other credentials anywhere in this form.
+  - type: input
+    id: version
+    attributes:
+      label: free-tier-ledger version
+      description: Output of `ftl --version`
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: python
+    attributes:
+      label: Python version and OS
+      placeholder: "Python 3.12.3, Ubuntu 24.04"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command you ran
+      description: The exact `ftl` command, and the relevant part of your ledger JSON if the bug involves one (remove anything private).
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What actually happened, including full output or error text.
+    validations:
+      required: true
+  - type: textarea
+    id: preset-source
+    attributes:
+      label: Preset correction source (if applicable)
+      description: If this is about a wrong quota or reset rule, link the provider documentation showing the current rule and the date you checked it.

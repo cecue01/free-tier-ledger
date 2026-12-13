@@ -1,0 +1,41 @@
+name: Feature request
+description: Suggest a new platform preset or a new capability
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. For new platform presets, a link to the
+        provider's free-tier documentation makes review much faster.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of request
+      options:
+        - New platform preset
+        - Preset correction (quota or reset rule changed)
+        - New command or option
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to track or decide, and what is missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What should the tool do instead? For presets, include the quota size, reset/expiry rules, and session limits.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Provider documentation link (for presets)
+      description: Link to the provider docs showing the free-tier rules, and the date you checked them.

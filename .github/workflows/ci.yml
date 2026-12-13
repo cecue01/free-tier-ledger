@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Smoke test the CLI
+        run: |
+          PYTHONPATH=src python -m free_tier_ledger init --file /tmp/ledger.json
+          PYTHONPATH=src python -m free_tier_ledger log kaggle --minutes 30 --file /tmp/ledger.json
+          PYTHONPATH=src python -m free_tier_ledger status --file /tmp/ledger.json
+          PYTHONPATH=src python -m free_tier_ledger warn --file /tmp/ledger.json
+          PYTHONPATH=src python -m free_tier_ledger export --file /tmp/ledger.json
+      - name: Verify the package builds
+        run: |
+          python -m pip install --upgrade pip build
+          python -m build

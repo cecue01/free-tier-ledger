@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Personal ledgers are user data, not repo content.
+free-tier-ledger.json
+*.ledger.json
+!examples/sample-ledger.json

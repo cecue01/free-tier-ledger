@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "created_at": "2026-12-14T12:00:00Z",
+  "platforms": {
+    "kaggle": {
+      "display_name": "Kaggle",
+      "quota_minutes": 1800,
+      "quota_label": "30 GPU hours / week (T4 x2; TPU 20 h/week tracked separately)",
+      "reset": {
+        "type": "weekly",
+        "weekday": 5,
+        "hour": 8,
+        "minute": 0,
+        "timezone": "Asia/Shanghai"
+      },
+      "max_session_minutes": 720,
+      "idle_delete_days": null,
+      "credits_expire_at": null,
+      "notes": "Quota resets Saturday 00:00 UTC (08:00 Asia/Shanghai). Interactive sessions time out after about 60 idle minutes; stop the session as soon as outputs are downloaded.",
+      "entries": [
+        {
+          "ts": "2026-12-14T12:05:00Z",
+          "minutes": 95.0,
+          "note": "sd experiment batch",
+          "source": "manual"
+        }
+      ],
+      "sessions": [],
+      "last_active_at": "2026-12-14T12:05:00Z"
+    },
+    "colab": {
+      "display_name": "Google Colab (free)",
+      "quota_minutes": null,
+      "quota_label": "Dynamic (free T4 when available; no published fixed quota)",
+      "reset": {
+        "type": "none"
+      },
+      "max_session_minutes": 720,
+      "idle_delete_days": null,
+      "credits_expire_at": null,
+      "notes": "Free sessions last at most about 12 hours and GPU availability is not guaranteed. Usage is logged here for your own records; there is no fixed reset calendar to count down to.",
+      "entries": [],
+      "sessions": [],
+      "last_active_at": null
+    },
+    "codespaces": {
+      "display_name": "GitHub Codespaces (Free)",
+      "quota_minutes": 7200,
+      "quota_label": "120 core-hours / month + 15 GB-month storage",
+      "reset": {
+        "type": "monthly",
+        "day": 1,
+        "hour": 0,
+        "minute": 0,
+        "timezone": "UTC"
+      },
+      "max_session_minutes": null,
+      "idle_delete_days": null,
+      "credits_expire_at": null,
+      "notes": "120 core-hours means 60 h on a 2-core machine or 30 h on a 4-core machine. Log core-minutes (wall minutes x cores) for accuracy. Stop codespaces you are not using; storage accrues monthly.",
+      "entries": [
+        {
+          "ts": "2026-12-14T12:06:00Z",
+          "minutes": 240.0,
+          "note": "",
+          "source": "manual"
+        }
+      ],
+      "sessions": [],
+      "last_active_at": "2026-12-14T12:06:00Z"
+    },
+    "daytona": {
+      "display_name": "Daytona",
+      "quota_minutes": 36240,
+      "quota_label": "$100 no-card credit (approx. 604 h of a 2 vCPU / 4 GiB sandbox at Dec 2026 rates; estimate only)",
+      "reset": {
+        "type": "none"
+      },
+      "max_session_minutes": null,
+      "idle_delete_days": null,
+      "credits_expire_at": null,
+      "notes": "One-shot credit, no monthly reset. Set credits_expire_at in the ledger to the expiry shown in your console. Stopped sandboxes still bill for disk; archive or delete them when done.",
+      "entries": [],
+      "sessions": [],
+      "last_active_at": null
+    },
+    "instabox": {
+      "display_name": "InstaBox (Free)",
+      "quota_minutes": null,
+      "quota_label": "1 machine (4 vCPU / 8 GiB), 100 GiB outbound / month",
+      "reset": {
+        "type": "monthly",
+        "day": 1,
+        "hour": 0,
+        "minute": 0,
+        "timezone": "UTC"
+      },
+      "max_session_minutes": 480,
+      "idle_delete_days": null,
+      "credits_expire_at": null,
+      "notes": "Free machines auto-pause after about 30 idle minutes and have per-run time caps. The tracked quota here is the monthly outbound window; log runtime minutes for your own session discipline.",
+      "entries": [],
+      "sessions": [],
+      "last_active_at": null
+    },
+    "simular": {
+      "display_name": "Simular Box (Free)",
+      "quota_minutes": 1500,
+      "quota_label": "5000 credits (200 credits/hour for 4 vCPU / 8 GB = 25 h)",
+      "reset": {
+        "type": "none"
+      },
+      "max_session_minutes": null,
+      "idle_delete_days": 14,
+      "credits_expire_at": null,
+      "notes": "Free credits expire 90 days after they are granted; set credits_expire_at in the ledger. A box asleep for 14 consecutive days is deleted; waking it resets that counter.",
+      "entries": [],
+      "sessions": [
+        {
+          "started_at": "2026-12-14T10:30:00Z",
+          "stopped_at": null,
+          "note": ""
+        }
+      ],
+      "last_active_at": "2026-12-14T10:30:00Z"
+    }
+  }
+}
