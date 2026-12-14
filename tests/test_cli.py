@@ -77,6 +77,42 @@ class TestCliFlow(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("ftl init", err)
 
+    def test_invalid_now_errors_cleanly(self):
+        run_cli(["init", "--file", self.file, "--now", NOW])
+        code, _out, err = run_cli(
+            ["status", "--file", self.file, "--now", "garbage"]
+        )
+        self.assertEqual(code, 1)
+        self.assertIn("invalid --now", err)
+        self.assertNotIn("Traceback", err)
+
+    def test_invalid_credits_expiry_errors_cleanly(self):
+        run_cli(["init", "--file", self.file, "--now", NOW])
+        with open(self.file, encoding="utf-8") as fh:
+            data = json.load(fh)
+        data["platforms"]["simular"]["credits_expire_at"] = "not-a-date"
+        with open(self.file, "w", encoding="utf-8") as fh:
+            json.dump(data, fh)
+        code, _out, err = run_cli(["status", "--file", self.file, "--now", NOW])
+        self.assertEqual(code, 1)
+        self.assertIn("credits_expire_at", err)
+        self.assertNotIn("Traceback", err)
+
+    def test_invalid_entry_timestamp_errors_cleanly(self):
+        run_cli(["init", "--file", self.file, "--now", NOW])
+        run_cli(
+            ["log", "kaggle", "--minutes", "30", "--file", self.file, "--now", NOW]
+        )
+        with open(self.file, encoding="utf-8") as fh:
+            data = json.load(fh)
+        data["platforms"]["kaggle"]["entries"][0]["ts"] = "yesterday-ish"
+        with open(self.file, "w", encoding="utf-8") as fh:
+            json.dump(data, fh)
+        code, _out, err = run_cli(["status", "--file", self.file, "--now", NOW])
+        self.assertEqual(code, 1)
+        self.assertIn("yesterday-ish", err)
+        self.assertNotIn("Traceback", err)
+
     def test_platforms_lists_presets(self):
         code, out, _ = run_cli(["platforms"])
         self.assertEqual(code, 0)

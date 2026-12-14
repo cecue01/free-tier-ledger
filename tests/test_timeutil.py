@@ -96,6 +96,15 @@ class TestFormatting(unittest.TestCase):
     def test_parse_naive_treated_as_utc(self):
         self.assertEqual(parse_iso("2026-12-14T12:00:00").tzinfo, timezone.utc)
 
+    def test_parse_invalid_raises_value_error_naming_value(self):
+        with self.assertRaises(ValueError) as ctx:
+            parse_iso("garbage")
+        self.assertIn("garbage", str(ctx.exception))
+
+    def test_parse_non_string_raises_value_error(self):
+        with self.assertRaises(ValueError):
+            parse_iso(None)
+
 
 if __name__ == "__main__":
     unittest.main()

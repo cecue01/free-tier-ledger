@@ -40,10 +40,18 @@ def load_timezone(name: str):
 
 def parse_iso(value: str) -> datetime:
     """Parse an ISO-8601 datetime; naive values are treated as UTC."""
+    if not isinstance(value, str):
+        raise ValueError(f"invalid ISO-8601 datetime: {value!r}")
     text = value.strip()
     if text.endswith("Z"):
         text = text[:-1] + "+00:00"
-    dt = datetime.fromisoformat(text)
+    try:
+        dt = datetime.fromisoformat(text)
+    except ValueError:
+        raise ValueError(
+            f"invalid ISO-8601 datetime: {value!r} "
+            "(expected e.g. 2026-12-14T10:30:00Z)"
+        ) from None
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
     return dt

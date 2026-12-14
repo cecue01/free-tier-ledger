@@ -81,9 +81,13 @@ PRESETS: dict[str, dict] = {
         "idle_delete_days": None,
         "credits_expire_at": None,
         "notes": (
-            "One-shot credit, no monthly reset. Set credits_expire_at in the "
-            "ledger to the expiry shown in your console. Stopped sandboxes "
-            "still bill for disk; archive or delete them when done."
+            "One-shot credit, no monthly reset. Daytona markets $200 in free "
+            "compute; in Dec 2026 the wallet granted $100 on email "
+            "verification and offered another $100 after linking a card, so "
+            "this preset tracks the $100 no-card amount. Set "
+            "credits_expire_at in the ledger to the expiry shown in your "
+            "console. Stopped sandboxes still bill for disk; archive or "
+            "delete them when done."
         ),
     },
     "instabox": {

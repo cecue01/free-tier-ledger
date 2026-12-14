@@ -18,6 +18,14 @@ class LedgerError(Exception):
     """Raised for ledger problems a user can fix (missing file, bad JSON...)."""
 
 
+def _parse_field(value, *, platform: str, field: str) -> datetime:
+    """Parse a datetime stored in the ledger, naming the bad field on error."""
+    try:
+        return parse_iso(value)
+    except ValueError as exc:
+        raise LedgerError(f"{platform}: bad {field} in ledger: {exc}") from exc
+
+
 # ---------------------------------------------------------------------------
 # Creation / persistence
 # ---------------------------------------------------------------------------
@@ -73,12 +81,12 @@ def platform_state(ledger: dict, name: str) -> dict:
 # Usage accounting
 # ---------------------------------------------------------------------------
 
-def used_in_period(state: dict, now: datetime) -> float:
+def used_in_period(state: dict, now: datetime, name: str = "platform") -> float:
     """Minutes logged since the current period started (all time if no reset)."""
     period_start = last_reset(state.get("reset"), now)
     total = 0.0
     for entry in state.get("entries", []):
-        ts = parse_iso(entry["ts"])
+        ts = _parse_field(entry.get("ts"), platform=name, field="entry 'ts'")
         if period_start is None or ts >= period_start:
             if ts <= now:
                 total += float(entry.get("minutes", 0))
@@ -126,7 +134,9 @@ def stop_session(ledger: dict, name: str, note: str = "",
     session = open_session(state)
     if session is None:
         raise LedgerError(f"{name} has no open session to stop")
-    started = parse_iso(session["started_at"])
+    started = _parse_field(
+        session.get("started_at"), platform=name, field="session 'started_at'"
+    )
     minutes = max(0.0, (now - started).total_seconds() / 60.0)
     session["stopped_at"] = to_iso(now)
     if note:
@@ -144,16 +154,23 @@ def stop_session(ledger: dict, name: str, note: str = "",
 
 def platform_status(name: str, state: dict, now: datetime) -> dict:
     quota = state.get("quota_minutes")
-    used = used_in_period(state, now)
+    used = used_in_period(state, now, name=name)
     remaining = None if quota is None else max(0.0, float(quota) - used)
     nxt = next_reset(state.get("reset"), now)
     countdown = None if nxt is None else nxt - now
     session = open_session(state)
     running_minutes = None
     if session is not None:
-        running_minutes = (now - parse_iso(session["started_at"])).total_seconds() / 60.0
+        started = _parse_field(
+            session.get("started_at"), platform=name, field="session 'started_at'"
+        )
+        running_minutes = (now - started).total_seconds() / 60.0
     expires = state.get("credits_expire_at")
-    expires_dt = parse_iso(expires) if expires else None
+    expires_dt = (
+        _parse_field(expires, platform=name, field="'credits_expire_at'")
+        if expires
+        else None
+    )
     return {
         "name": name,
         "display_name": state.get("display_name", name),
@@ -218,7 +235,9 @@ def collect_warnings(ledger: dict, now: datetime, days: int = 2,
         idle_days = status["idle_delete_days"]
         last_active = status["last_active_at"]
         if idle_days and last_active:
-            asleep_for = now - parse_iso(last_active)
+            asleep_for = now - _parse_field(
+                last_active, platform=name, field="'last_active_at'"
+            )
             delete_in = timedelta(days=float(idle_days)) - asleep_for
             if delete_in <= horizon:
                 if delete_in <= timedelta(0):

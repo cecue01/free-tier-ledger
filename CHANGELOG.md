@@ -4,6 +4,25 @@ All notable changes to free-tier-ledger are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.2] - 2026-12-14
+
+### Fixed
+
+- Invalid dates no longer crash with a traceback: a bad `--now` value or a
+  malformed date in an edited ledger JSON (entry `ts`, session
+  `started_at`, `credits_expire_at`, `last_active_at`) now exits with a
+  one-line `error:` message naming the bad field and value.
+- README status lines no longer pin a stale version number.
+
+### Changed
+
+- Daytona preset notes and the README preset table now spell out the
+  marketed $200 free compute: the wallet granted $100 on email
+  verification and offered another $100 after linking a card (verified
+  Dec 2026), so the preset keeps tracking the $100 no-card amount.
+  Presets re-checked against provider documentation on 2026-12-14; no
+  quota or reset-rule changes.
+
 ## [0.1.1] - 2026-12-14
 
 ### Added
@@ -34,4 +53,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Unit test suite (stdlib `unittest`) and GitHub Actions CI for
   Python 3.10–3.12.
 
+[0.1.2]: https://github.com/cecue01/free-tier-ledger/releases/tag/v0.1.2
+[0.1.1]: https://github.com/cecue01/free-tier-ledger/releases/tag/v0.1.1
 [0.1.0]: https://github.com/cecue01/free-tier-ledger/releases/tag/v0.1.0

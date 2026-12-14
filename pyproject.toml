@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "free-tier-ledger"
-version = "0.1.1"
+version = "0.1.2"
 description = "A ledger and countdown tool for free-tier cloud quotas: track usage, reset calendars, credit expiry, and session discipline."
 readme = "README.md"
 license = { text = "MIT" }

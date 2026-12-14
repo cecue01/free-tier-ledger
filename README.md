@@ -12,7 +12,7 @@ one JSON ledger of what you have, what you used, when it resets, and what
 needs attention soon — and can export a Markdown status table you can paste
 into a README or dashboard.
 
-**Status: v0.1.0, newly released, early stage.** It is a single-maintainer
+**Status: early stage, actively maintained.** It is a single-maintainer
 project; the core commands below work and are covered by tests, but expect
 rough edges and please report them.
 
@@ -131,7 +131,7 @@ And `ftl export` produces a table like this (see
 | Kaggle | 30 GPU hours/week (T4 x2), 20 TPU hours/week | Weekly, Saturday 08:00 Asia/Shanghai (00:00 UTC) |
 | Google Colab (free) | T4 when available, no published fixed quota | None; sessions max ~12 h |
 | GitHub Codespaces (Free) | 120 core-hours/month + 15 GB-month storage | Monthly |
-| Daytona | $100 credit without a card (~604 h of 2 vCPU/4 GiB, estimate) | One-shot; expiry shown in console |
+| Daytona | $100 credit without a card (~604 h of 2 vCPU/4 GiB, estimate); marketed as $200, with the second $100 offered after linking a card | One-shot; expiry shown in console |
 | InstaBox (Free) | 1 machine (4 vCPU / 8 GiB), 100 GiB outbound/month | Monthly traffic window; ~30 min idle auto-pause |
 | Simular Box (Free) | 5000 credits = 25 h at 200 credits/hour | Credits expire 90 days after grant; box deleted after 14 days asleep |
 
@@ -204,4 +204,4 @@ Simular 免费 credits 发放后 90 天过期、盒子连续睡 14 天会被删�
 看剩余量与重置倒计时，`ftl warn` 只看临期与闲置风险，`ftl export` 导出可贴进
 README 的 Markdown 状态表。数据只是一个本地 JSON 文件，可编辑、可提交到自己的仓库。
 
-当前版本 v0.1.0，刚发布、早期阶段，欢迎提 issue 纠正额度事实或报告 bug。
+当前为早期阶段、持续维护中，欢迎提 issue 纠正额度事实或报告 bug。

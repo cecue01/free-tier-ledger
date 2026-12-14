@@ -43,7 +43,12 @@ def _add_now(parser: argparse.ArgumentParser) -> None:
 
 
 def _resolve_now(args: argparse.Namespace) -> datetime:
-    return parse_iso(args.now) if getattr(args, "now", None) else now_utc()
+    if not getattr(args, "now", None):
+        return now_utc()
+    try:
+        return parse_iso(args.now)
+    except ValueError as exc:
+        raise LedgerError(f"invalid --now value: {exc}") from exc
 
 
 def cmd_init(args: argparse.Namespace) -> int:
@@ -208,7 +213,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return args.func(args)
-    except LedgerError as exc:
+    except (LedgerError, ValueError) as exc:
+        # ValueError here means bad user-supplied data (e.g. an unknown
+        # timezone or reset rule in an edited ledger JSON); report it
+        # cleanly instead of crashing with a traceback.
         print(f"error: {exc}", file=sys.stderr)
         return 1
 
